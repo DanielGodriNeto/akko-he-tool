@@ -15,6 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from akko import store  # noqa: E402
 from akko.apply import check_layer  # noqa: E402
 from akko.cli import PRESETS_DIR, main  # noqa: E402
+from akko.keymap import load_keymap  # noqa: E402
 from akko.profile_model import profile_targets  # noqa: E402
 
 KEYMAP = {"W": 14, "A": 9, "S": 15, "D": 21}
@@ -51,8 +52,10 @@ def test_profile_file_round_trip_in_custom_home() -> None:
 
 def test_presets_resolve_with_keymap() -> None:
     fps = json.loads((PRESETS_DIR / "fps-extremo.json").read_text(encoding="utf-8"))
-    targets = profile_targets(fps, KEYMAP)
-    assert len(targets) == 16
+    full_keymap = load_keymap()
+    targets = profile_targets(fps, full_keymap)
+    assert full_keymap is not None
+    assert len(targets) == 4 * len(full_keymap)
     assert targets[(0x00, 14)] == 20 and targets[(0x03, 21)] == 40
     padrao = json.loads((PRESETS_DIR / "padrao.json").read_text(encoding="utf-8"))
     targets = profile_targets(padrao, None)

@@ -2,10 +2,510 @@
   "name": "fps-extremo",
   "layer": 0,
   "keys": {
-    "W": {"act_mm": 0.1, "lift_mm": 0.1, "rt_press_mm": 0.2, "rt_lift_mm": 0.2},
-    "A": {"act_mm": 0.1, "lift_mm": 0.1, "rt_press_mm": 0.2, "rt_lift_mm": 0.2},
-    "S": {"act_mm": 0.1, "lift_mm": 0.1, "rt_press_mm": 0.2, "rt_lift_mm": 0.2},
-    "D": {"act_mm": 0.1, "lift_mm": 0.1, "rt_press_mm": 0.2, "rt_lift_mm": 0.2}
+    "Esc": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "Grave": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "Tab": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "CapsLock": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "LShift": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "LCtrl": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "F1": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "1": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "Q": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "A": {
+      "act_mm": 0.1,
+      "lift_mm": 0.1,
+      "rt_press_mm": 0.2,
+      "rt_lift_mm": 0.2
+    },
+    "NonUsBackslash": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "F2": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "2": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "W": {
+      "act_mm": 0.1,
+      "lift_mm": 0.1,
+      "rt_press_mm": 0.2,
+      "rt_lift_mm": 0.2
+    },
+    "S": {
+      "act_mm": 0.1,
+      "lift_mm": 0.1,
+      "rt_press_mm": 0.2,
+      "rt_lift_mm": 0.2
+    },
+    "Z": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "LGui": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "F3": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "3": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "E": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "D": {
+      "act_mm": 0.1,
+      "lift_mm": 0.1,
+      "rt_press_mm": 0.2,
+      "rt_lift_mm": 0.2
+    },
+    "X": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "LAlt": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "F4": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "4": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "R": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "F": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "C": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "F5": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "5": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "T": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "G": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "V": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "F6": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "6": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "Y": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "H": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "B": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "Space": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "F7": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "7": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "U": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "J": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "N": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "F8": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "8": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "I": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "K": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "M": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "F9": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "9": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "O": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "L": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "Comma": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "RAlt": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "F10": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "0": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "P": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "Semicolon": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "Period": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "F11": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "Minus": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "LBracket": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "Quote": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "Slash": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "RCtrl": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "F12": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "Equal": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "RBracket": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "NonUsHash": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "RShift": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "Left": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "Delete": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "Backspace": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "Backslash": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "Enter": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "Up": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "Down": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "Insert": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "Home": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "PageUp": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "PageDown": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "End": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    },
+    "Right": {
+      "act_mm": 1.0,
+      "lift_mm": 1.0,
+      "rt_press_mm": 0,
+      "rt_lift_mm": 0
+    }
   },
-  "note": "WASD only. Check game and anticheat rules before use (Snap Tap / fast RT may be banned)."
+  "note": "Fn+F9. WASD: Snap Tap / fast RT stored in this layer (0.1 mm act/lift, 0.2 mm RT). Other keymap keys: 1.0 mm, no RT. Check game and anticheat rules before use (Snap Tap / fast RT may be banned)."
 }
