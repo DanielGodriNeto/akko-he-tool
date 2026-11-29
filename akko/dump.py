@@ -1,26 +1,20 @@
-"""Read-only dump of TAC75 HE magnetism tables (GET 0x84 and GET 0xE5 only).
-
-Usage: python dump.py (root wrapper) or python -m akko dump [--out backups/dump_<timestamp>.json]
-Stdout: short JSON summary. Full data goes to the --out file.
-"""
+"""Read-only dump of TAC75 HE magnetism tables (GET 0x84 and GET 0xE5 only)."""
 
 from __future__ import annotations
 
-import argparse
 import json
 import os
-import sys
 import time
 from datetime import datetime
+from typing import cast
 
 from akko.hid import AkkoDevice
 from akko.mm import raw_to_mm
+from akko.profile_model import FIELD_SUB
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KEYS = 128
 PAGE_GAP_S = 0.02
-SAMPLE_KEYS = (19, 24, 25, 32)
-KEY_MODE_SNAP_FIRE = 0x87
 TRAVEL_SUBS = {0x00, 0x01, 0x02, 0x03, 0x04, 0x06}
 
 # sub -> (name, bytes per key). Pages per sub = 2 * bytes per key (128 keys, 64 bytes/page).
@@ -80,85 +74,43 @@ def _to_mm(values: list[object]) -> list[object]:
 
 
 def collect(dev: AkkoDevice) -> dict[str, object]:
-    data: dict[str, object] = {"subs": {}, "errors": {}}
+    subs: dict[str, object] = {}
+    errors: dict[str, str] = {}
+    profile_active: int | None
     try:
-        data["profile_active"] = dev.get_profile()
+        profile_active = dev.get_profile()
     except Exception as exc:  # keep going: profile is optional
-        data["profile_active"] = None
-        data["errors"]["profile"] = f"{type(exc).__name__}: {exc}"
+        profile_active = None
+        errors["profile"] = f"{type(exc).__name__}: {exc}"
     for sub in SUBS:
         try:
             raw, frames = read_sub(dev, sub)
-            data["subs"][f"0x{sub:02X}"] = sub_record(sub, raw, frames)
+            subs[f"0x{sub:02X}"] = sub_record(sub, raw, frames)
         except Exception as exc:  # one bad sub must not stop the dump
-            data["errors"][f"0x{sub:02X}"] = f"{type(exc).__name__}: {exc}"
-    return data
+            errors[f"0x{sub:02X}"] = f"{type(exc).__name__}: {exc}"
+    return {"profile_active": profile_active, "subs": subs, "errors": errors}
 
 
-def key_mode_values(data: dict[str, object]) -> list[int] | None:
-    rec = data["subs"].get("0x07")  # type: ignore[union-attr]
-    if rec is None:
-        return None
-    return [int(v) for v in rec["raw"]]  # type: ignore[index, union-attr]
+def key_table(data: dict[str, object]) -> dict[str, dict[str, float | None]]:
+    """One row per key index with the four profile fields in mm (None if that sub failed)."""
+    subs = cast("dict[str, dict[str, object]]", data["subs"])
+    table: dict[str, dict[str, float | None]] = {}
+    for key in range(KEYS):
+        row: dict[str, float | None] = {}
+        for field, sub in FIELD_SUB.items():
+            rec = subs.get(f"0x{sub:02X}")
+            row[field] = None if rec is None else cast("list[float]", rec["mm"])[key]
+        table[str(key)] = row
+    return table
 
 
-def travel_at(data: dict[str, object], key: int) -> dict[str, object]:
-    subs = data["subs"]  # type: ignore[assignment]
-    out: dict[str, object] = {}
-    for sub_hex, label in (("0x00", "press"), ("0x01", "lift")):
-        rec = subs.get(sub_hex)
-        if rec is None:
-            out[label] = None
-            continue
-        out[label] = {"raw": rec["raw"][key], "mm": rec["mm"][key]}
-    modes = key_mode_values(data)
-    out["key_mode"] = None if modes is None else f"0x{modes[key]:02X}"
-    return out
-
-
-def summarize(data: dict[str, object], out_rel: str) -> dict[str, object]:
-    modes = key_mode_values(data)
-    nonzero: dict[str, str] = {}
-    hits_87: list[int] = []
-    if modes is not None:
-        nonzero = {str(i): f"0x{v:02X}" for i, v in enumerate(modes) if v != 0}
-        hits_87 = [i for i, v in enumerate(modes) if v == KEY_MODE_SNAP_FIRE]
-    samples = {str(k): travel_at(data, k) for k in SAMPLE_KEYS}
-    extra = [k for k in range(KEYS) if k not in SAMPLE_KEYS][:3]
-    return {
-        "out": out_rel,
-        "profile_active": data["profile_active"],
-        "key_mode_nonzero": nonzero,
-        "key_mode_0x87_indices": hits_87,
-        "samples": samples,
-        "other_samples": {str(k): travel_at(data, k) for k in extra},
-        "errors": data["errors"],
-    }
+def write_dump(data: dict[str, object], out_path: str) -> None:
+    subs = cast("dict[str, dict[str, object]]", data["subs"])
+    os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
+    with open(out_path, "w", encoding="utf-8") as f:
+        json.dump({"key_mode": subs.get("0x07", {}).get("raw"), **data}, f, indent=2)
 
 
 def default_out() -> str:
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     return os.path.join(ROOT, "backups", f"dump_{stamp}.json")
-
-
-def main(argv: list[str]) -> int:
-    parser = argparse.ArgumentParser(description="Read-only TAC75 HE magnetism dump")
-    parser.add_argument("--out", default=None, help="output JSON path")
-    args = parser.parse_args(argv)
-    out_path = args.out or default_out()
-    try:
-        with AkkoDevice() as dev:
-            data = collect(dev)
-    except Exception as exc:
-        print(json.dumps({"error": f"{type(exc).__name__}: {exc}"}, indent=2))
-        return 1
-    os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
-    with open(out_path, "w", encoding="utf-8") as f:
-        json.dump({"key_mode": data["subs"].get("0x07", {}).get("raw"), **data}, f, indent=2)
-    rel = os.path.relpath(os.path.abspath(out_path), ROOT)
-    print(json.dumps(summarize(data, rel), indent=2))
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))

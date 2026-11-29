@@ -2,7 +2,7 @@
 
 import sys
 
-from akko.dump import main
+from akko.cli import main
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    sys.exit(main(["dump", *sys.argv[1:]]))
