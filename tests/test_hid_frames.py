@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from akko.hid import ALLOWED_CMDS, CMD_GET_MAGNETISM, CMD_GET_PROFILE, build_frame, checksum  # noqa: E402
 from akko.profile import build_set_profile_frame  # noqa: E402
+from akko.write import build_set_u16_frame  # noqa: E402
 
 
 def test_checksum_known_case() -> None:
@@ -51,6 +52,34 @@ def test_set_profile_refuses_other_values() -> None:
         except ValueError:
             continue
         raise AssertionError(f"profile {bad!r} was not refused")
+
+
+def test_set_u16_frame_sub0_key40_value60() -> None:
+    # Body 65 00 00 28 01 00 00 cs 3c 00 -> sum(0..6) = 142 -> checksum 113 = 0x71
+    frame = build_set_u16_frame(0, 40, 60)
+    assert len(frame) == 65
+    assert frame[0] == 0x00  # report ID
+    assert frame[1:11] == bytes.fromhex("65000028010000713c00")
+    assert frame[1 + 7] == checksum(frame[1:])
+
+
+def test_set_u16_refuses_out_of_scope() -> None:
+    bad_args = (
+        (7, 40, 60),  # key mode
+        (9, 40, 60),  # snap
+        (11, 40, 60),
+        (0, 128, 60),
+        (0, -1, 60),
+        (0, 40, 65536),
+        (0, 40, -1),
+        (True, 40, 60),
+    )
+    for sub, key, value in bad_args:
+        try:
+            build_set_u16_frame(sub, key, value)
+        except ValueError:
+            continue
+        raise AssertionError(f"set_u16({sub!r}, {key!r}, {value!r}) was not refused")
 
 
 def test_only_get_commands_allowed() -> None:
