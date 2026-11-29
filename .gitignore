@@ -15,3 +15,5 @@ backups/
 
 # Local-only handoff (contains personal paths)
 HANDOFF.md
+probe/.venv/
+probe/out/
