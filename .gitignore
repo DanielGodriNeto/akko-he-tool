@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Virtual envs
+.venv/
+venv/
+
+# Tool output
+backups/
+*.log
+
+# Local-only handoff (contains personal paths)
+HANDOFF.md
