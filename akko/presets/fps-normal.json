@@ -1,0 +1,11 @@
+{
+  "name": "fps-normal",
+  "layer": 0,
+  "keys": {
+    "W": {"act_mm": 0.1, "rt_press_mm": 0.2, "rt_lift_mm": 0.2},
+    "A": {"act_mm": 0.1, "rt_press_mm": 0.2, "rt_lift_mm": 0.2},
+    "S": {"act_mm": 0.1, "rt_press_mm": 0.2, "rt_lift_mm": 0.2},
+    "D": {"act_mm": 0.1, "rt_press_mm": 0.2, "rt_lift_mm": 0.2}
+  },
+  "note": "WASD only. Check game and anticheat rules before use."
+}
