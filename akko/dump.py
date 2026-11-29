@@ -14,11 +14,11 @@ import time
 from datetime import datetime
 
 from akko.hid import AkkoDevice
+from akko.mm import raw_to_mm
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KEYS = 128
 PAGE_GAP_S = 0.02
-SCALE_DIVISOR = 100  # assumed 0.01 mm per raw unit, unverified
 SAMPLE_KEYS = (19, 24, 25, 32)
 KEY_MODE_SNAP_FIRE = 0x87
 TRAVEL_SUBS = {0x00, 0x01, 0x02, 0x03, 0x04, 0x06}
@@ -66,8 +66,6 @@ def sub_record(sub: int, raw: bytes, frames: list[str]) -> dict[str, object]:
     record: dict[str, object] = {"name": name, "raw": values, "frames_hex": frames}
     if sub in TRAVEL_SUBS:
         record["mm"] = _to_mm(values)
-        record["scale_assumed"] = True
-        record["scale_divisor"] = SCALE_DIVISOR
     return record
 
 
@@ -76,7 +74,7 @@ def _to_mm(values: list[object]) -> list[object]:
         if isinstance(v, list):
             return [conv(x) for x in v]
         assert isinstance(v, int)
-        return round(v / SCALE_DIVISOR, 2)
+        return raw_to_mm(v)
 
     return [conv(v) for v in values]
 
@@ -135,7 +133,6 @@ def summarize(data: dict[str, object], out_rel: str) -> dict[str, object]:
         "samples": samples,
         "other_samples": {str(k): travel_at(data, k) for k in extra},
         "errors": data["errors"],
-        "scale_assumed": True,
     }
 
 
